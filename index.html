@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rebound — Suspension Service Management Software for MTB Workshops</title>
+<meta name="description" content="Rebound is the specialist service management platform built for mountain bike suspension workshops. Track jobs, generate professional reports, send invoices, and take card payments — all in one tool.">
+<meta name="keywords" content="mountain bike suspension service software, MTB workshop management, suspension service tracker, RockShox service software, Fox suspension workshop tool, bike workshop management system">
+<meta property="og:title" content="Rebound — Suspension Service Management for MTB Workshops">
+<meta property="og:description" content="The specialist tool built for suspension workshops. Job tracking, service reports, invoicing and payments in one place.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://reboundapp.co.uk">
+<link rel="canonical" href="https://reboundapp.co.uk">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;
+  --surface:#111111;
+  --card:#181818;
+  --border:#2a2a2a;
+  --orange:#e85d04;
+  --orange-dim:#b34800;
+  --green:#2d9e6b;
+  --text:#f0f0f0;
+  --muted:#888;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'Inter',sans-serif;
+  --display:'Space Grotesk',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--orange);text-decoration:none}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(10,10,10,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 5%}
+.nav-inner{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:.04em;color:var(--text)}
+.logo span{color:var(--orange)}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:14px;color:var(--muted);transition:color .15s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{background:var(--orange);color:#fff !important;font-weight:600;padding:8px 18px;border-radius:6px;font-size:14px;transition:background .15s}
+.nav-cta:hover{background:var(--orange-dim) !important}
+
+section{padding:96px 5%}
+.inner{max-width:1140px;margin:0 auto}
+
+.hero{padding:80px 5% 96px;border-bottom:1px solid var(--border)}
+.hero-inner{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.hero-eyebrow{font-family:var(--mono);font-size:12px;color:var(--orange);letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-family:var(--display);font-size:clamp(36px,5vw,56px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:24px}
+.hero h1 em{color:var(--orange);font-style:normal}
+.hero p{font-size:18px;color:var(--muted);line-height:1.7;margin-bottom:36px;max-width:480px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{display:inline-block;background:var(--orange);color:#fff;font-family:var(--display);font-weight:600;font-size:15px;padding:14px 28px;border-radius:6px;transition:background .15s}
+.btn-primary:hover{background:var(--orange-dim);color:#fff}
+.btn-ghost{display:inline-block;border:1px solid var(--border);color:var(--muted);font-size:15px;padding:14px 28px;border-radius:6px;transition:border-color .15s,color .15s}
+.btn-ghost:hover{border-color:var(--muted);color:var(--text)}
+
+.sheet-preview{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;font-family:var(--mono);font-size:12px}
+.sheet-header{background:var(--card);border-bottom:1px solid var(--border);padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.sheet-logo{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.06em}
+.sheet-logo span{color:var(--orange)}
+.sheet-ref{color:var(--muted);font-size:11px}
+.sheet-body{padding:18px}
+.sheet-section{margin-bottom:16px}
+.sheet-label{font-size:10px;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+.sheet-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #1a1a1a;font-size:11px}
+.sheet-row .key{color:var(--muted)}
+.sheet-row .val{color:var(--text)}
+.sheet-row .val.green{color:var(--green)}
+.qc-row{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:11px;color:var(--text)}
+.qc-tick{color:var(--green);font-size:13px}
+.inv-box{background:var(--card);border-left:3px solid var(--orange);padding:12px 14px;margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+.inv-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.inv-amount{font-family:var(--display);font-size:20px;font-weight:700;color:var(--text)}
+.pay-btn{display:block;text-align:center;background:var(--orange);color:#fff;font-family:var(--display);font-weight:600;font-size:11px;padding:8px;border-radius:4px;margin-top:10px;letter-spacing:.04em}
+
+.stats-bar{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:40px 5%}
+.stats-inner{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{text-align:center;padding:0 20px;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-num{font-family:var(--display);font-size:36px;font-weight:700;color:var(--orange);line-height:1}
+.stat-label{font-size:13px;color:var(--muted);margin-top:6px}
+
+.section-eyebrow{font-family:var(--mono);font-size:11px;color:var(--orange);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.section-title{font-family:var(--display);font-size:clamp(28px,3.5vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-bottom:16px}
+.section-sub{font-size:17px;color:var(--muted);max-width:560px;line-height:1.7}
+
+.features{border-bottom:1px solid var(--border)}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:56px}
+.feat-card{background:var(--surface);padding:32px 28px;transition:background .15s}
+.feat-card:hover{background:var(--card)}
+.feat-icon{width:40px;height:40px;background:rgba(232,93,4,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:20px}
+.feat-title{font-family:var(--display);font-size:17px;font-weight:600;margin-bottom:10px}
+.feat-body{font-size:14px;color:var(--muted);line-height:1.65}
+
+.how{border-bottom:1px solid var(--border);background:var(--surface)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:56px;position:relative}
+.steps::before{content:'';position:absolute;top:28px;left:10%;right:10%;height:1px;background:var(--border)}
+.step{text-align:center;position:relative}
+.step-num{width:56px;height:56px;border-radius:50%;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-family:var(--mono);font-size:16px;font-weight:500;color:var(--orange);position:relative;z-index:1}
+.step-title{font-family:var(--display);font-size:15px;font-weight:600;margin-bottom:8px}
+.step-body{font-size:13px;color:var(--muted);line-height:1.6}
+
+.spec-section{border-bottom:1px solid var(--border)}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:56px}
+.spec-list{list-style:none}
+.spec-list li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--border)}
+.spec-list li:last-child{border-bottom:none}
+.spec-list .tick{color:var(--green);font-size:17px;flex-shrink:0;margin-top:1px}
+.spec-list .spec-text{color:var(--muted);font-size:14px}
+.spec-list strong{color:var(--text);display:block;margin-bottom:2px;font-family:var(--display);font-size:15px}
+.spec-mono{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:24px;font-family:var(--mono);font-size:12px;line-height:1.8}
+.mono-label{font-size:10px;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.mono-row{display:flex;justify-content:space-between;padding:3px 0}
+.mono-key{color:var(--muted)}
+.mono-val{color:var(--text)}
+.mono-val.g{color:var(--green)}
+.mono-val.o{color:var(--orange)}
+.mono-divider{border:none;border-top:1px solid var(--border);margin:10px 0}
+
+.pricing{border-bottom:1px solid var(--border)}
+.pricing-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.price-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:32px 28px}
+.price-card.featured{border-color:var(--orange);background:var(--card)}
+.price-tag{font-family:var(--mono);font-size:10px;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;background:rgba(232,93,4,.1);display:inline-block;padding:4px 10px;border-radius:4px;margin-bottom:20px}
+.price-name{font-family:var(--display);font-size:20px;font-weight:700;margin-bottom:8px}
+.price-amount{font-family:var(--display);font-size:42px;font-weight:700;line-height:1;margin-bottom:4px}
+.price-amount span{font-size:20px;font-weight:400;color:var(--muted)}
+.price-period{font-size:13px;color:var(--muted);margin-bottom:24px}
+.price-features{list-style:none;margin-bottom:28px}
+.price-features li{display:flex;gap:10px;font-size:14px;padding:7px 0;border-bottom:1px solid var(--border)}
+.price-features li:last-child{border-bottom:none}
+.price-features .ok{color:var(--green)}
+.price-cta{display:block;text-align:center;padding:12px;border-radius:6px;font-family:var(--display);font-weight:600;font-size:14px;transition:background .15s,border-color .15s,color .15s}
+.price-cta.outline{border:1px solid var(--border);color:var(--muted)}
+.price-cta.outline:hover{border-color:var(--orange);color:var(--orange)}
+.price-cta.solid{background:var(--orange);color:#fff}
+.price-cta.solid:hover{background:var(--orange-dim)}
+.pricing-note{text-align:center;margin-top:28px;font-size:13px;color:var(--muted)}
+
+.contact{background:var(--surface);border-top:1px solid var(--border)}
+.contact-inner{max-width:680px;margin:0 auto;text-align:center}
+.contact-inner .section-sub{margin:0 auto 40px}
+.contact-form{text-align:left;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:36px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.form-field label{font-size:13px;color:var(--muted);font-family:var(--mono)}
+.form-field input,.form-field select,.form-field textarea{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:11px 14px;color:var(--text);font-family:var(--sans);font-size:14px;width:100%;outline:none;transition:border-color .15s}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--orange)}
+.form-field select option{background:var(--surface)}
+.form-field textarea{min-height:100px;resize:vertical}
+.form-submit{width:100%;background:var(--orange);color:#fff;border:none;font-family:var(--display);font-weight:600;font-size:16px;padding:14px;border-radius:6px;cursor:pointer;transition:background .15s}
+.form-submit:hover{background:var(--orange-dim)}
+.form-success{display:none;text-align:center;padding:32px;font-family:var(--display);font-size:18px;font-weight:600;color:var(--green)}
+
+footer{padding:36px 5%;border-top:1px solid var(--border)}
+.footer-inner{max-width:1140px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-logo{font-family:var(--display);font-size:16px;font-weight:700;letter-spacing:.04em}
+.footer-logo span{color:var(--orange)}
+.footer-copy{font-size:12px;color:var(--muted)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:12px;color:var(--muted)}
+.footer-links a:hover{color:var(--text)}
+
+@media(max-width:900px){
+  .hero-inner,.spec-grid{grid-template-columns:1fr;gap:40px}
+  .features-grid,.pricing-cards{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps::before{display:none}
+  .stats-inner{grid-template-columns:1fr 1fr}
+  .stat{border-right:none;border-bottom:1px solid var(--border);padding:16px 0}
+  .form-row{grid-template-columns:1fr}
+  .nav-links .nav-link-hide{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">RE<span>BOUND</span></div>
+    <div class="nav-links">
+      <a href="#features" class="nav-link-hide">Features</a>
+      <a href="#how-it-works" class="nav-link-hide">How it works</a>
+      <a href="#pricing" class="nav-link-hide">Pricing</a>
+      <a href="#contact" class="nav-cta">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Suspension workshop software</div>
+      <h1>Built for workshops that <em>take suspension seriously</em></h1>
+      <p>Rebound is the specialist service management platform for mountain bike suspension workshops. Track every job, produce professional service reports, invoice customers, and take card payments — without the admin overhead.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Request a demo</a>
+        <a href="#features" class="btn-ghost">See what's included</a>
+      </div>
+    </div>
+    <div class="sheet-preview" aria-hidden="true">
+      <div class="sheet-header">
+        <div class="sheet-logo">PEAK <span>SUSPENSION</span></div>
+        <div class="sheet-ref">PS-2026-0047 &nbsp;·&nbsp; 30 Jun 2026</div>
+      </div>
+      <div class="sheet-body">
+        <div class="sheet-section">
+          <div class="sheet-label">Component</div>
+          <div class="sheet-row"><span class="key">Model</span><span class="val">2024 RockShox Lyrik Ultimate</span></div>
+          <div class="sheet-row"><span class="key">Serial</span><span class="val">T22062700149</span></div>
+          <div class="sheet-row"><span class="key">Service</span><span class="val">Lower leg + damper rebuild</span></div>
+        </div>
+        <div class="sheet-section">
+          <div class="sheet-label">Setup — Before / After</div>
+          <div class="sheet-row"><span class="key">Air pressure</span><span class="val">72 psi → <span class="green">75 psi</span></span></div>
+          <div class="sheet-row"><span class="key">LSC</span><span class="val">12 clicks → <span class="green">10 clicks</span></span></div>
+          <div class="sheet-row"><span class="key">LSR</span><span class="val">8 clicks → <span class="green">8 clicks</span></span></div>
+          <div class="sheet-row"><span class="key">Seal head torque</span><span class="val">8 Nm</span></div>
+        </div>
+        <div class="sheet-section">
+          <div class="sheet-label">QC</div>
+          <div class="qc-row"><span class="qc-tick">✓</span>Full travel smooth — no topout</div>
+          <div class="qc-row"><span class="qc-tick">✓</span>No oil leaks detected</div>
+          <div class="qc-row"><span class="qc-tick">✓</span>All adjusters functional</div>
+        </div>
+        <div class="inv-box">
+          <div><div class="inv-label">Invoice PS-2026-0047</div></div>
+          <div class="inv-amount">£185.00</div>
+        </div>
+        <div class="pay-btn">Pay online — £185.00 →</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Built for suspension specialists</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2026</div>
+      <div class="stat-label">Full RockShox catalogue coverage</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">£0</div>
+      <div class="stat-label">Setup fee — start in minutes</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3 min</div>
+      <div class="stat-label">To complete and email a report</div>
+    </div>
+  </div>
+</div>
+
+<section class="features" id="features">
+  <div class="inner">
+    <div class="section-eyebrow">Everything you need</div>
+    <div class="section-title">One tool. Every part of the job.</div>
+    <div class="section-sub">Rebound handles the full service workflow — from logging a component in to sending the invoice — so you spend less time on admin and more time on the bench.</div>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">🔧</div>
+        <div class="feat-title">Structured service sheets</div>
+        <div class="feat-body">A built-in multi-section digital service log covering scope of work, before and after settings, oil volumes, torque values, IFP depth, inspection checklist, and final QC sign-off. Adaptable to your own service sheet format on request.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📋</div>
+        <div class="feat-title">RockShox and Fox component lookup</div>
+        <div class="feat-body">Enter a Fox serial number or SRAM model code and Rebound auto-fills the model, year, travel, and part number. Full 2026 RockShox catalogue coverage — including all portal URL model codes.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📧</div>
+        <div class="feat-title">Automatic service report emails</div>
+        <div class="feat-body">Generate a branded service report and email it directly to the customer from inside the job — one click. Reports include before and after settings, QC result, recommendations, next service date, and payment details.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">💳</div>
+        <div class="feat-title">Stripe payment integration</div>
+        <div class="feat-body">Built-in Stripe integration generates a per-job payment link for the exact invoice amount. Include it in the emailed report so customers pay by card in one tap. Money goes directly into your Stripe account — no middleman.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📊</div>
+        <div class="feat-title">Workshop performance dashboard</div>
+        <div class="feat-body">Revenue, gross margin, average service times, top customers, and today's jobs at a glance. Know your most profitable services, busiest periods, and which customers keep coming back.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">👥</div>
+        <div class="feat-title">Multi-user, fully isolated</div>
+        <div class="feat-body">Invite technicians with their own login. Each workshop's customer records, jobs, and service history are completely isolated — your data never crosses with another workshop's account.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how-it-works">
+  <div class="inner">
+    <div class="section-eyebrow">How it works</div>
+    <div class="section-title">From drop-off to payment in four steps</div>
+    <div class="section-sub">Rebound follows the natural flow of a suspension service — no rebuilding your process around the software.</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Register the component</div>
+        <div class="step-body">Enter the serial number or model code. Rebound auto-fills the spec. Link it to a customer record.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">Complete the service sheet</div>
+        <div class="step-body">Log before and after settings, oil volumes, torque values, and inspection notes. Tick off the QC checklist.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Email the report</div>
+        <div class="step-body">One click generates a branded service report and sends it directly to the customer from inside the job.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">Get paid</div>
+        <div class="step-body">The report includes a Stripe payment link for the exact invoice amount. Customers pay by card in one tap.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="spec-section">
+  <div class="inner">
+    <div class="spec-grid">
+      <div>
+        <div class="section-eyebrow">Built for specialists</div>
+        <div class="section-title">The detail other tools miss</div>
+        <div class="section-sub">Generic workshop software wasn't built for suspension. Rebound was — every field, every workflow.</div>
+        <ul class="spec-list" style="margin-top:32px">
+          <li><span class="tick">✓</span><div><strong>SRAM model code parser</strong><span class="spec-text">Paste a portal URL code — e.g. fs-lyrk-ult-c2 — and Rebound returns the full model, spec level, and generation year automatically.</span></div></li>
+          <li><span class="tick">✓</span><div><strong>Fox serial lookup</strong><span class="spec-text">Auto-fill model, part number, and travel directly from the Fox tech portal via serial number.</span></div></li>
+          <li><span class="tick">✓</span><div><strong>Before and after settings</strong><span class="spec-text">Log LSC, HSC, LSR, HSR, sag, air pressure, tokens, and coil preload — before and after — on every job.</span></div></li>
+          <li><span class="tick">✓</span><div><strong>Sequential invoice numbers</strong><span class="spec-text">Your prefix, your sequence. Auto-assigned on every new job — includes a reference field for bank transfers so customers quote the right number.</span></div></li>
+          <li><span class="tick">✓</span><div><strong>Adaptable service sheets</strong><span class="spec-text">Rebound ships with a comprehensive built-in service log. If your workshop uses a specific format, we can adapt it to match on request.</span></div></li>
+        </ul>
+      </div>
+      <div>
+        <div class="spec-mono">
+          <div class="mono-label">Service log — PS-2026-0047</div>
+          <div class="mono-row"><span class="mono-key">model</span><span class="mono-val">RockShox Lyrik Ultimate C2</span></div>
+          <div class="mono-row"><span class="mono-key">serial</span><span class="mono-val">T22062700149</span></div>
+          <div class="mono-row"><span class="mono-key">travel</span><span class="mono-val">160mm</span></div>
+          <hr class="mono-divider">
+          <div class="mono-row"><span class="mono-key">oil_l</span><span class="mono-val g">100 ml</span></div>
+          <div class="mono-row"><span class="mono-key">oil_r</span><span class="mono-val g">100 ml</span></div>
+          <div class="mono-row"><span class="mono-key">damp_vol</span><span class="mono-val g">22 ml</span></div>
+          <div class="mono-row"><span class="mono-key">seal_torque</span><span class="mono-val">8 Nm</span></div>
+          <div class="mono-row"><span class="mono-key">topcap_torque</span><span class="mono-val">25 Nm</span></div>
+          <div class="mono-row"><span class="mono-key">ifp_depth</span><span class="mono-val">62 mm</span></div>
+          <hr class="mono-divider">
+          <div class="mono-row"><span class="mono-key">qc_pass</span><span class="mono-val g">true</span></div>
+          <div class="mono-row"><span class="mono-key">next_service</span><span class="mono-val o">100hrs / 12 months</span></div>
+          <hr class="mono-divider">
+          <div class="mono-row"><span class="mono-key">total</span><span class="mono-val">£185.00</span></div>
+          <div class="mono-row"><span class="mono-key">margin</span><span class="mono-val g">68.4%</span></div>
+          <div class="mono-row"><span class="mono-key">stripe_link</span><span class="mono-val o">generated ✓</span></div>
+          <div class="mono-row"><span class="mono-key">report_sent</span><span class="mono-val g">emailed ✓</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="inner">
+    <div class="section-eyebrow">Straightforward pricing</div>
+    <div class="section-title">One price. Everything included.</div>
+    <div class="section-sub">No seat fees, no feature tiers, no surprise charges. Every workshop gets the full platform from day one.</div>
+    <div class="pricing-cards">
+      <div class="price-card">
+        <div class="price-tag">Trial</div>
+        <div class="price-name">3 months free</div>
+        <div class="price-amount">£<span style="font-size:42px;font-weight:700;color:var(--text)">0</span></div>
+        <div class="price-period">No card required to start</div>
+        <ul class="price-features">
+          <li><span class="ok">✓</span> Full platform access</li>
+          <li><span class="ok">✓</span> Unlimited jobs and customers</li>
+          <li><span class="ok">✓</span> Automatic email reports</li>
+          <li><span class="ok">✓</span> Stripe payment links</li>
+          <li><span class="ok">✓</span> Multi-user support</li>
+        </ul>
+        <a href="#contact" class="price-cta outline">Request access</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-tag">Standard</div>
+        <div class="price-name">Workshop</div>
+        <div class="price-amount">£99<span>.99/mo</span></div>
+        <div class="price-period">Per workshop · 12-month minimum after trial</div>
+        <ul class="price-features">
+          <li><span class="ok">✓</span> Everything in trial</li>
+          <li><span class="ok">✓</span> RockShox and Fox auto-lookup</li>
+          <li><span class="ok">✓</span> Sequential invoice numbers</li>
+          <li><span class="ok">✓</span> Built-in Stripe integration</li>
+          <li><span class="ok">✓</span> Automated service report emails</li>
+          <li><span class="ok">✓</span> Workshop performance dashboard</li>
+        </ul>
+        <a href="#contact" class="price-cta solid">Get started</a>
+      </div>
+      <div class="price-card">
+        <div class="price-tag">Enterprise</div>
+        <div class="price-name">Multi-site</div>
+        <div class="price-amount" style="font-size:32px;margin-bottom:12px">Talk to us</div>
+        <div class="price-period">For groups and franchise operators</div>
+        <ul class="price-features">
+          <li><span class="ok">✓</span> Multiple workshop accounts</li>
+          <li><span class="ok">✓</span> Consolidated reporting</li>
+          <li><span class="ok">✓</span> Custom onboarding</li>
+          <li><span class="ok">✓</span> Priority support</li>
+          <li><span class="ok">✓</span> Volume pricing</li>
+        </ul>
+        <a href="#contact" class="price-cta outline">Contact us</a>
+      </div>
+    </div>
+    <div class="pricing-note">All plans include SSL, daily backups, and 90-day data retention after cancellation. DS Commercial Group Ltd trading as Rebound.</div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="inner">
+    <div class="contact-inner">
+      <div class="section-eyebrow">Get in touch</div>
+      <div class="section-title">Ready to see it in action?</div>
+      <p class="section-sub" style="margin-bottom:40px">Tell us about your workshop and we'll get back to you within one business day to arrange a walkthrough or get you set up on a free trial.</p>
+      <div class="contact-form">
+        <div class="form-success" id="form-success">✓ Message sent — we'll be in touch within one business day.</div>
+        <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" placeholder="Alex Johnson" required>
+            </div>
+            <div class="form-field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" placeholder="alex@yourworkshop.co.uk" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="workshop">Workshop name</label>
+              <input type="text" id="workshop" name="workshop" placeholder="Peak Suspension">
+            </div>
+            <div class="form-field">
+              <label for="interest">What are you looking for?</label>
+              <select id="interest" name="interest">
+                <option value="">Select one</option>
+                <option value="demo">Book a demo</option>
+                <option value="trial">Start a free trial</option>
+                <option value="question">Ask a question</option>
+                <option value="enterprise">Multi-site / enterprise</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="message">Anything else you'd like to tell us?</label>
+            <textarea id="message" name="message" placeholder="How many jobs a week do you do? What are you currently using to manage services?"></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">RE<span>BOUND</span></div>
+    <div class="footer-copy">© 2026 DS Commercial Group Ltd trading as Rebound. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="/legal">Terms &amp; Privacy</a>
+      <a href="mailto:sales@reboundapp.co.uk">sales@reboundapp.co.uk</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const form = document.getElementById('contact-form')
+const success = document.getElementById('form-success')
+if (form) {
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault()
+    const data = new FormData(form)
+    const res = await fetch(form.action, {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    })
+    if (res.ok) {
+      form.style.display = 'none'
+      success.style.display = 'block'
+    }
+  })
+}
+</script>
+
+</body>
+</html>
